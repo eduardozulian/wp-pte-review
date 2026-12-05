@@ -11,7 +11,14 @@ referência de tom e estrutura, adaptando ao caso real.
 **Estilo por canal.** O tom e formatação variam por canal de comunicação, não existe um
 template único:
 - **Slack**: texto plano, marcadores com "•" (não traço), tom casual e direto.
-- **Fórum** (interno ou internacional): tom mais formal, como descrito acima.
+- **Fórum** (interno em `br.wordpress.org/team/` ou internacional em
+  `make.wordpress.org/polyglots/`): tom mais formal, como descrito acima. **Atenção à
+  formatação do editor de comentários (O2):** o campo de comentário **não renderiza
+  Markdown** (`[texto](url)`, `**negrito**`, `` `código` ``) e remove tags de lista HTML
+  (`<ul>`/`<li>`). Ao preparar a mensagem pronta para colar no fórum, usar apenas HTML
+  permitido em comentários (`<a href="...">`, `<strong>`, `<code>`, `<em>`,
+  `<blockquote>`), listas em texto plano com `- `, `@menções` e tags de locale como
+  `#pt_BR`.
 
 Ao adaptar este documento para outro contexto, ajustar as regras de canal à realidade de
 cada equipe.

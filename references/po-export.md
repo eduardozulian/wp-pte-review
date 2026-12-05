@@ -24,12 +24,19 @@ https://translate.wordpress.org/projects/wp-plugins/<slug>/stable/pt-br/default/
 - **Temas** não têm o subprojeto `stable`: usar
   `/projects/wp-themes/<slug>/pt-br/default/export-translations/?...`.
 - **Readme do plugin** é um subprojeto separado: trocar `stable` por `stable-readme`.
-  Se o candidato traduziu os dois, exportar e revisar os dois.
+  Sempre conferir a página geral da localidade
+  (`https://translate.wordpress.org/locale/pt-br/default/wp-plugins/<slug>/`) para ver o
+  estado atual de **ambos** os subprojetos (`stable` e `stable-readme`), mesmo que o post
+  mencione só um deles — em pedidos antigos o plugin pode ter recebido strings novas depois
+  da publicação. Se o candidato traduziu os dois, exportar e revisar os dois.
 - **Development** (`dev`, `dev-readme`) só se o pedido for especificamente sobre uma
   versão em desenvolvimento.
 - **Status:** `waiting` (aguardando aprovação) é o caso mais comum em pedidos de PTE,
-  mas não é regra fixa. Se o candidato já teve strings aprovadas ou rejeitadas, outros
-  status podem ser relevantes; `current_or_waiting_or_fuzzy_or_untranslated` traz tudo.
+  mas não é regra fixa. Se o candidato já teve strings aprovadas, rejeitadas ou com
+  alteração solicitada (`changesrequested`), outros filtros são necessários:
+  `current_or_waiting_or_fuzzy_or_untranslated` **não inclui** `changesrequested` nem
+  `rejected` (para incluir esses status ou montar links individuais seguros, usar
+  `either`; para listar só as pendentes de ajuste pelo tradutor, usar `changesrequested`).
 
 Exemplo de download por linha de comando:
 

@@ -22,7 +22,9 @@ própria:
 - publicar ou responder no site da equipe, no fórum de Polyglots ou no Slack.
 
 Essas ações afetam um voluntário real e ficam públicas. O agente entrega o material e o
-GTE decide o que fazer com ele. As referências a "você" neste documento se dirigem ao GTE.
+GTE decide o que fazer com ele. Se o GTE **pedir explicitamente** para o agente enviar
+feedback direto no GlotPress via navegador, seguir `references/glotpress-feedback.md`. As
+referências a "você" neste documento se dirigem ao GTE.
 
 ## O que se espera nessa revisão
 
@@ -59,8 +61,11 @@ foco técnico deste documento.
   não estiver em inglês. Define quando o PTE é desnecessário e quando o pedido fica
   pendente de correção de i18n.
 - `references/message-templates.md` — ler ao redigir a mensagem final ao candidato. Tom
-  por canal, prática da equipe BR no fórum internacional, e o caso do pedido partir do
-  próprio autor do plugin.
+  por canal, compatibilidade de formatação no O2 (`make.wordpress.org`), prática da equipe
+  BR no fórum internacional, e o caso do pedido partir do próprio autor do plugin.
+- `references/glotpress-feedback.md` — ler apenas se o GTE pedir explicitamente para o
+  agente enviar *Give feedback* (*Request changes*) direto no translate.wordpress.org via
+  navegador.
 
 Glossário oficial pt-BR (fonte autoritativa, muda com o tempo):
 https://translate.wordpress.org/locale/pt-br/default/glossary/
@@ -81,14 +86,20 @@ precisar saber o formato técnico do arquivo.
 
 1. **Ler o post do pedido** e anotar: o projeto (slug), o nome de usuário do candidato
    no WordPress.org, se quem pede é o próprio autor do plugin/tema, e o canal (site da
-   equipe brasileira ou fórum internacional). Com isso, responder as perguntas de
-   contexto do checklist oficial:
+   equipe brasileira ou fórum internacional). Dica: qualquer página em `wordpress.org` ou
+   `make.wordpress.org` aceita `?output_format=md` para leitura limpa em Markdown (mas
+   conferir o HTML se precisar verificar comentários no post). Com isso, responder as
+   perguntas de contexto do checklist oficial:
    - **Já é PTE de outro projeto?** O perfil em `profiles.wordpress.org/<usuario>/` mostra
      o selo "Translation Editor" para quem já é editor de tradução, mas não diz de quais
      projetos nem de qual idioma. Usar o selo como indício e, se não der para confirmar,
      deixar a pergunta em aberto no resumo para o GTE.
    - **Parece falar português brasileiro fluentemente?** Responder a partir das próprias
      traduções (passo 6) e do texto do post, se estiver em português.
+   - **Estado atual dos subprojetos:** conferir `https://translate.wordpress.org/locale/pt-br/default/wp-plugins/<slug>/`
+     (ou `wp-themes/`) para checar tanto `Stable` quanto `Stable Readme` — em pedidos mais
+     antigos, o plugin pode ter sido atualizado depois do post (por exemplo, strings de
+     interface internacionalizadas posteriormente e ainda sem sugestões no GlotPress).
 2. **Exportar o `.po`** com as sugestões do candidato (`references/po-export.md`). A
    contagem do passo 4 responde se ele **enviou sugestões suficientes**. O handbook não
    define um número mínimo: informar a quantidade no resumo e, se for pequena demais para
@@ -201,9 +212,13 @@ comparadas:
 revisões anteriores foi gerar primeiro o resumo detalhado em português (pra você decidir
 o que entra na versão pública) e só depois a mensagem em inglês — mais enxuta, preferindo
 **linkar a string específica filtrada no GlotPress** em vez de citar o texto problemático
-por extenso entre aspas. Ao montar esses links, confirmar o filtro de status correto
-(`current_or_waiting_or_fuzzy_or_untranslated` é mais seguro que `waiting` isolado, que
-pode não retornar nada se a string já tiver outro status).
+por extenso entre aspas. Ao montar esses links, confirmar o filtro de status correto:
+- Para links de **strings individuais**, preferir `filters[status]=either` (em vez de
+  `waiting` ou `current_or_waiting_or_fuzzy_or_untranslated`, que excluem `changesrequested`
+  e `rejected` e fazem strings já com feedback aparecerem como não traduzidas).
+- Se o GTE já solicitou alterações via *Give feedback*, o link de lote
+  `filters[status]=changesrequested` reúne todas as strings pendentes de ajuste numa
+  única URL.
 
 Para o tom e a estrutura da mensagem, ver `references/message-templates.md`.
 
