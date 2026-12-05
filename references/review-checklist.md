@@ -58,11 +58,12 @@ tradução pode ser perfeitamente consistente e ainda soar estranha, e vice-vers
   Title Case do que rótulos genéricos de interface — não tratar como erro automático,
   mas notar a inconsistência se o mesmo termo aparecer capitalizado de formas diferentes
   em lugares diferentes do mesmo arquivo.
-- **Concordância de gênero e número (erro gramatical, não estilo)** — diferente do item
-  de "gênero evitado" abaixo (que é sobre inclusividade), aqui é sobre erro objetivo de
-  concordância: artigo/adjetivo no gênero ou número errado em relação ao substantivo
-  (ex.: "Remova TODOS **as** cartões" deveria ser "TODOS **os** cartões", já que "cartão"
-  é masculino).
+- **Concordância de gênero e número e uniformidade de tratamento (erro gramatical, não
+  estilo)** — diferente do item de "gênero evitado" abaixo (que é sobre inclusividade),
+  aqui é sobre erro objetivo de concordância: artigo/adjetivo no gênero ou número errado
+  em relação ao substantivo (ex.: "Remova TODOS **as** cartões" deveria ser "TODOS **os**
+  cartões", já que "cartão" é masculino) e mistura de pronomes de 2ª e 3ª pessoa na mesma
+  frase (ex.: "**Você** nunca precisa dele (...) não fica **te** empurrando").
 - **Gênero evitado quando possível** — reescrever a frase para neutralizar gênero em vez
   de usar "(a)" ou escolher um gênero arbitrário.
 - **Tamanho da tradução** — aceitável ser 20–30% maior que o original corrido, mas em
@@ -97,10 +98,13 @@ inconsistência criada do zero pelo tradutor.
 
 - **Consistência interna geral** — antes de apontar como erro, checar se a variação já
   existia no inglês original.
-- **Consistência com outros projetos** — para termos fora do glossário, ver como outros
-  projetos pt-BR traduziram na ferramenta de consistência
+- **Consistência com outros projetos e com a interface do WordPress** — para termos fora
+  do glossário, ver como outros projetos pt-BR traduziram na ferramenta de consistência
   (https://translate.wordpress.org/consistency/, escolher o conjunto `pt-br/default`).
   Uma tradução que diverge do uso estabelecido em outros projetos merece ser apontada.
+  Quando a string cita nomes de menus, botões ou opções do próprio WordPress, usar o
+  rótulo exato da interface em pt-BR (ex.: `"Português do Brasil"`, não `"Português
+  (Brasil)"`, para o seletor de idioma do site).
 - **Glossário completo** — todo termo do glossário geral (e do glossário do projeto, se
   houver) que aparece no texto original deve seguir a tradução definida. O
   `scripts/glossary-check.py` lista os candidatos a desvio (ver passo 7 do `SKILL.md`).
