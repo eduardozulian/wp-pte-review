@@ -19,7 +19,8 @@ O detalhamento fica em [`references/`](./references/), lido sob demanda:
 - [`po-export.md`](./references/po-export.md) — como localizar e exportar o `.po` do projeto em translate.wordpress.org
 - [`review-checklist.md`](./references/review-checklist.md) — critérios de defeito técnico (bloqueantes), fluência, consistência terminológica, comportamento do código e convenções formais
 - [`non-english-source-strings.md`](./references/non-english-source-strings.md) — o que fazer quando o texto original não está em inglês
-- [`message-templates.md`](./references/message-templates.md) — tom da mensagem ao candidato e estilo por canal (Slack, fórum interno, fórum internacional)
+- [`message-templates.md`](./references/message-templates.md) — tom da mensagem ao candidato e estilo por canal (Slack, fórum interno, fórum internacional, incluindo compatibilidade com o editor O2)
+- [`glotpress-feedback.md`](./references/glotpress-feedback.md) — como usar o *Give feedback* (*Request changes*) direto no translate.wordpress.org quando autorizado pelo GTE
 
 ## Estrutura
 
@@ -29,6 +30,7 @@ wp-pte-review/
 ├── README.md
 ├── LICENSE
 ├── references/
+│   ├── glotpress-feedback.md
 │   ├── message-templates.md
 │   ├── non-english-source-strings.md
 │   ├── po-export.md
@@ -62,6 +64,24 @@ O Codex lê skills de `~/.agents/skills/`. Para usar a mesma cópia nas duas fer
 
 ```bash
 mkdir -p ~/.agents/skills && ln -s ~/.claude/skills/wp-pte-review ~/.agents/skills/wp-pte-review
+```
+
+### Antigravity
+
+O Antigravity descobre skills globais em `~/.gemini/config/skills/` ou em pastas registradas em `~/.gemini/config/skills.json`. Para reaproveitar o mesmo clone de `~/.claude/skills/`, criar um link simbólico:
+
+```bash
+mkdir -p ~/.gemini/config/skills && ln -s ~/.claude/skills/wp-pte-review ~/.gemini/config/skills/wp-pte-review
+```
+
+Ou registrar a pasta inteira `~/.claude/skills` em `~/.gemini/config/skills.json`:
+
+```json
+{
+  "entries": [
+    { "path": "~/.claude/skills" }
+  ]
+}
 ```
 
 Depois disso, o Claude Code aciona a skill quando o pedido do usuário se encaixar no `description` (revisão de PTE pt-BR), ou por invocação direta com `/wp-pte-review`. Pode ser necessário reiniciar o Claude Code pra skill aparecer.
